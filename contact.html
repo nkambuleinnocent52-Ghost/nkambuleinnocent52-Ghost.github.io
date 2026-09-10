@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Mbongiseni Innocent Nkambule.">
+  <title>Contact | Mbongiseni Innocent Nkambule</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+  <div class="container nav-inner">
+
+    <a class="logo" href="index.html">
+      Mbongiseni<span>.</span>
+    </a>
+
+    <nav class="nav-links">
+
+      <a href="index.html">
+        Home
+      </a>
+
+      <a href="about.html">
+        About Me
+      </a>
+
+      <a href="achievements.html">
+        Achievements
+      </a>
+
+      <a href="hobbies.html">
+        Hobbies
+      </a>
+
+      <a href="gallery.html">
+        Gallery
+      </a>
+
+      <a href="contact.html">
+        Contact
+      </a>
+
+    </nav>
+
+    <div style="display:flex;gap:8px">
+
+      <button
+        class="theme-btn"
+        aria-label="Toggle light and dark mode"
+      >
+        ☀
+      </button>
+
+      <button
+        class="menu-btn"
+        aria-label="Open navigation"
+      >
+        ☰
+      </button>
+
+    </div>
+
+  </div>
+
+</header>
+
+
+<main>
+
+<section class="page-hero">
+
+  <div class="container reveal">
+
+    <div class="kicker">
+      05 / Contact
+    </div>
+
+    <h1>
+      Let's connect.
+    </h1>
+
+    <p>
+      Whether it is technology, collaboration, tutoring, FinTech, innovation or a creative project, I would be happy to connect.
+    </p>
+
+  </div>
+
+</section>
+
+
+<section class="section">
+
+  <div class="container contact-grid">
+
+    <article class="card reveal">
+
+      <div class="icon-box">
+        📬
+      </div>
+
+      <h3>
+        Contact details
+      </h3>
+
+      <div class="contact-list">
+
+        <div class="contact-item">
+
+          <small>
+            Name
+          </small>
+
+          <span>
+            Mbongiseni Innocent Nkambule
+          </span>
+
+        </div>
+
+
+        <div class="contact-item">
+
+          <small>
+            Email
+          </small>
+
+          <a href="mailto:nkambuleinnocent52@gmail.com">
+            nkambuleinnocent52@gmail.com
+          </a>
+
+        </div>
+
+
+        <div class="contact-item">
+
+          <small>
+            Phone
+          </small>
+
+          <a href="tel:+27764057958">
+            076 405 7958
+          </a>
+
+        </div>
+
+
+        <div class="contact-item">
+
+          <small>
+            LinkedIn
+          </small>
+
+          <a
+            href="https://www.linkedin.com/in/mbongiseni-nkambule-b02409373"
+            target="_blank"
+            rel="noopener"
+          >
+            View my LinkedIn profile ↗
+          </a>
+
+        </div>
+
+
+        <div class="contact-item">
+
+          <small>
+            Location
+          </small>
+
+          <span>
+            Eastern Cape, South Africa
+          </span>
+
+        </div>
+
+      </div>
+
+    </article>
+
+
+    <article class="card reveal">
+
+      <div class="icon-box">
+        ✉️
+      </div>
+
+      <h3>
+        Send me a message
+      </h3>
+
+      <form id="contactForm">
+
+        <label>
+          Name
+
+          <input
+            type="text"
+            name="name"
+            placeholder="Your name"
+            required
+          >
+
+        </label>
+
+
+        <label>
+          Email
+
+          <input
+            type="email"
+            name="email"
+            placeholder="you@example.com"
+            required
+          >
+
+        </label>
+
+
+        <label>
+          Message
+
+          <textarea
+            name="message"
+            placeholder="Write your message..."
+            required
+          ></textarea>
+
+        </label>
+
+
+        <div
+          id="formMessage"
+          class="form-message"
+        ></div>
+
+
+        <button
+          class="btn primary"
+          type="submit"
+        >
+          Validate & Send
+        </button>
+
+      </form>
+
+    </article>
+
+  </div>
+
+</section>
+
+
+<section class="section">
+
+  <div class="container card reveal">
+
+    <div class="grid-2" style="align-items:center">
+
+      <div>
+
+        <div class="kicker">
+          Professional interests
+        </div>
+
+        <h2>
+          Technology, FinTech & creative problem-solving.
+        </h2>
+
+        <p style="color:var(--muted);margin-top:15px">
+          I am particularly interested in application development, Human-Computer Interaction, FinTech, Open Banking and creating digital experiences that are useful and intuitive.
+        </p>
+
+      </div>
+
+
+      <div>
+
+        <p class="quote">
+          “Created to Create.”
+        </p>
+
+        <p style="color:var(--muted);margin-top:15px">
+          I believe technology should not only work well, but should also solve meaningful problems and create experiences people enjoy using.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<section class="section">
+
+  <div class="container card reveal">
+
+    <div class="grid-2" style="align-items:center">
+
+      <div>
+
+        <div class="kicker">
+          Live feature
+        </div>
+
+        <h2>
+          Current local time
+        </h2>
+
+        <p style="color:var(--muted)">
+          JavaScript digital clock.
+        </p>
+
+      </div>
+
+
+      <div
+        style="font-family:'Space Grotesk';font-size:clamp(2.5rem,7vw,5rem);text-align:right"
+        id="clock"
+      >
+        00:00:00
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+
+<footer>
+
+  <div class="container footer-inner">
+
+    <div>
+      © <span id="year"></span> Mbongiseni Innocent Nkambule.
+      Built with HTML, CSS & JavaScript.
+    </div>
+
+    <div class="socials">
+
+      <a href="mailto:nkambuleinnocent52@gmail.com">
+        Email
+      </a>
+
+      <a
+        href="https://www.linkedin.com/in/mbongiseni-nkambule-b02409373"
+        target="_blank"
+        rel="noopener"
+      >
+        LinkedIn
+      </a>
+
+      <a
+        href="https://github.com/nkambuleinnocent52-Ghost"
+        target="_blank"
+        rel="noopener"
+      >
+        GitHub
+      </a>
+
+    </div>
+
+  </div>
+
+</footer>
+
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

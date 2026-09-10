@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio website of Mbongiseni Innocent Nkambule.">
+  <title>Home | Mbongiseni Innocent Nkambule</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="container nav-inner">
+
+    <a class="logo" href="index.html">
+      Mbongiseni<span>.</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Me</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="hobbies.html">Hobbies</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div style="display:flex;gap:8px">
+      <button class="theme-btn" aria-label="Toggle light and dark mode">☀</button>
+      <button class="menu-btn" aria-label="Open navigation">☰</button>
+    </div>
+
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+
+  <div class="container hero-grid">
+
+    <div class="reveal">
+
+      <span class="eyebrow">
+        Created to Create • Applications Developer
+      </span>
+
+      <h1>
+        Hi, I'm <span class="accent">Mbongiseni.</span>
+      </h1>
+
+      <p>
+        I am an Advanced Diploma student in ICT – Application Development at Walter Sisulu University. I enjoy turning ideas into useful digital experiences and developing solutions that combine technology, creativity and human-centred design. I have a growing interest in FinTech and Open Banking, while also having a strong eye for fashion and personal style.
+      </p>
+
+      <div class="hero-actions">
+
+        <a class="btn primary" href="about.html">
+          Explore My Story →
+        </a>
+
+      </div>
+
+      <div class="stats">
+
+        <div class="stat">
+          <strong>03</strong>
+          <span>Place Hackathon</span>
+        </div>
+
+        <div class="stat">
+          <strong>2025</strong>
+          <span>Most Promising Tutor</span>
+        </div>
+
+        <div class="stat">
+          <strong>2026</strong>
+          <span>FinTech Winter School</span>
+        </div>
+
+        <div class="stat">
+          <strong>2026</strong>
+          <span>Graduated<br>WSU</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="profile-wrap reveal">
+
+      <div class="profile-card">
+
+        <img
+          src="assets/profile.jpg"
+          alt="Mbongiseni Nkambule in a formal outfit"
+        >
+
+      </div>
+
+      <div class="profile-badge">
+
+        <strong>Building • Learning • Growing</strong>
+
+        <small>East London, Eastern Cape</small>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section">
+
+  <div class="container">
+
+    <div class="section-head reveal">
+
+      <div>
+
+        <div class="kicker">
+          A quick introduction
+        </div>
+
+        <h2>
+          More than just code.
+        </h2>
+
+      </div>
+
+      <p>
+        I enjoy combining technical thinking with creativity, financial technology and human-centred design.
+      </p>
+
+    </div>
+
+    <div class="grid-3">
+
+      <article class="card reveal">
+
+        <div class="icon-box">💻</div>
+
+        <h3>
+          Technology
+        </h3>
+
+        <p>
+          My focus is Application Development, with an interest in creating innovative software solutions and improving user experiences through Human-Computer Interaction.
+        </p>
+
+      </article>
+
+      <article class="card reveal">
+
+        <div class="icon-box">💳</div>
+
+        <h3>
+          FinTech & Open Banking
+        </h3>
+
+        <p>
+          I have developed knowledge of FinTech, Open Banking and Open Finance, and I am interested in how technology can make financial services more accessible, connected and user-friendly.
+        </p>
+
+      </article>
+
+      <article class="card reveal">
+
+        <div class="icon-box">✨</div>
+
+        <h3>
+          Creativity & Style
+        </h3>
+
+        <p>
+          I have a strong eye for fashion and enjoy putting outfits together, paying attention to detail and helping people develop a style that reflects their personality.
+        </p>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section">
+
+  <div class="container card reveal">
+
+    <div class="grid-2" style="align-items:center">
+
+      <div>
+
+        <div class="kicker">
+          Current focus
+        </div>
+
+        <h2>
+          Creating digital experiences people enjoy using.
+        </h2>
+
+      </div>
+
+      <div>
+
+        <p class="quote">
+          “Created to Create.”
+        </p>
+
+        <p style="color:var(--muted);margin-top:15px">
+          This portfolio is a snapshot of my academic journey, achievements, interests and goals as I continue developing my skills in Application Development, FinTech, Open Banking and creative problem-solving.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<div id="welcomeModal" class="modal">
+
+  <div class="modal-box">
+
+    <div class="kicker">
+      Welcome
+    </div>
+
+    <h2>
+      Thanks for visiting my portfolio.
+    </h2>
+
+    <p>
+      I’m Mbongiseni Innocent Nkambule. Explore the pages to learn more about my academic journey, achievements, interests, skills and future goals.
+    </p>
+
+    <button class="btn primary" id="closeModal">
+      Let's explore
+    </button>
+
+  </div>
+
+</div>
+
+<footer>
+
+  <div class="container footer-inner">
+
+    <div>
+      © <span id="year"></span> Mbongiseni Innocent Nkambule. Built with HTML, CSS & JavaScript.
+    </div>
+
+    <div class="socials">
+
+      <a href="mailto:nkambuleinnocent52@gmail.com">
+        Email
+      </a>
+
+      <a
+        href="https://www.linkedin.com/in/mbongiseni-nkambule-b02409373"
+        target="_blank"
+        rel="noopener"
+      >
+        LinkedIn
+      </a>
+
+      <a
+        href="https://github.com/nkambuleinnocent52-Ghost"
+        target="_blank"
+        rel="noopener"
+      >
+        GitHub
+      </a>
+
+    </div>
+
+  </div>
+
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
