@@ -1,74 +1,24 @@
- Mbongiseni Innocent Nkambule - Personal Portfolio
+Mbongiseni Innocent Nkambule | Applications Developer Portfolio
 
- About the Project
+A static portfolio showing my work, background, achievements and interests, with
+direct contact links and a downloadable CV. The site uses HTML, CSS and vanilla
+JavaScript with no build step.
 
-This project is a personal portfolio website created as part of my Application Technology IV assignment at Walter Sisulu University.
+Local preview
+Open this folder in VS Code, then open index.html with Live Server.
 
-The website presents my academic background, achievements, interests, hobbies and contact information. It also demonstrates my use of HTML, CSS and JavaScript to create a responsive and interactive website.
+Pages
+- Home: developer introduction, featured FinTech Hackathon and capabilities
+- About: background and approach to application development
+- Work: Cortex Hub case study and milestones
+- Interests: fashion, fitness and FinTech
+- Gallery: full-frame photos and training videos
+- Contact: project enquiry form, email, phone and LinkedIn
 
- Student Information
+The public CV is assets/Mbongiseni_Nkambule_CV.pdf. Replace that file when
+updating the downloadable CV. The HTML pages and assets can be served from
+the repository root on GitHub Pages.
 
-Name: Mbongiseni Innocent Nkambule
+The project enquiry form prepares an email draft. Visitors send the draft from their email app or copy it and send it manually.
 
-Programme: Advanced Diploma in ICT - Application Development
-
-Institution: Walter Sisulu University (WSU)
-
-Department: Business and Application Development
-
- Technologies Used
-
-- HTML5
-- CSS3
-- JavaScript
-- Git and GitHub
-- GitHub Pages
-
-Website Pages
-
-The portfolio contains six linked pages:
-
-- Home - Introduction and overview of my portfolio
-- About Me - Academic background, career goals and personal information
-- Achievements - Academic and personal achievements
-- Hobbies - My interests and activities outside my studies
-- Gallery - Photos and videos from different areas of my life
-- Contact - Contact information and a contact form
-
- Website Features
-
-The website includes several interactive features implemented using JavaScript:
-
-- Welcome message
-- Dark and light mode
-- Digital clock
-- Responsive navigation menu
-- Active navigation links
-- Read More / Show Less feature
-- Automatic image slideshow
-- Interactive image gallery viewer
-- Contact form validation
-- Responsive design for different screen sizes
-
- Hosted Website
-
-Visit the live portfolio website:
-
-https://nkambuleinnocent52-Ghost.github.io
-
-GitHub Repository
-
-The source code for this portfolio is available on GitHub:
-
-https://github.com/nkambuleinnocent52-Ghost/nkambuleinnocent52-Ghost.github.io
-
- Assignment Purpose
-
-The purpose of this project is to demonstrate my ability to design and develop a personal portfolio website using HTML, CSS and JavaScript. The project also demonstrates the use of web design principles, navigation, multimedia, responsive layouts and JavaScript-based interaction.
-
-Author
-
-Mbongiseni Innocent Nkambule
-
-Advanced Diploma in ICT - Application Development  
-Walter Sisulu University
+Public GitHub Pages address: https://nkambuleinnocent52-ghost.github.io/
