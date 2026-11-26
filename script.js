@@ -300,39 +300,44 @@ if (enquiry) {
 
   enquiry.hidden = false;
 }
-const heroName = document.querySelector('#home-title');
+const heading = document.querySelector('.reactive-heading');
 const precisePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
-if (heroName) {
-  const letters = [...heroName.querySelectorAll('.tech-letter')];
-  const surname = heroName.querySelector('.gradient-text');
-  const techWord = heroName.querySelector('.tech-word');
+if (heading) {
+  const words = [...heading.querySelectorAll('.tech-word')].map(word => ({
+    word,
+    letters: [...word.querySelectorAll('.tech-letter')]
+  }));
+  const accent = heading.querySelector('.gradient-text');
 
-  heroName.addEventListener('pointermove', event => {
+  heading.addEventListener('pointermove', event => {
     if (event.pointerType === 'touch' || !precisePointer.matches || motionPaused()) return;
 
-    const word = techWord.getBoundingClientRect();
-    const nearWord = event.clientY >= word.top - 12 && event.clientY <= word.bottom + 12;
-    const reach = 66;
-    for (const letter of letters) {
-      const distance = event.clientX - word.left - (letter.offsetLeft - letters[0].offsetLeft) - letter.offsetWidth / 2;
-      const strength = nearWord ? Math.max(0, 1 - Math.abs(distance) / reach) : 0;
-      letter.style.setProperty('--letter-lift', (-strength * 8) + 'px');
-      letter.style.setProperty('--letter-tilt', (Math.sign(distance) * strength * 4) + 'deg');
+    for (const { word, letters } of words) {
+      const bounds = word.getBoundingClientRect();
+      const nearWord = event.clientY >= bounds.top - 12 && event.clientY <= bounds.bottom + 12;
+      for (const letter of letters) {
+        const distance = event.clientX - bounds.left - (letter.offsetLeft - letters[0].offsetLeft) - letter.offsetWidth / 2;
+        const strength = nearWord ? Math.max(0, 1 - Math.abs(distance) / 66) : 0;
+        letter.style.setProperty('--letter-lift', (-strength * 8) + 'px');
+        letter.style.setProperty('--letter-tilt', (Math.sign(distance) * strength * 4) + 'deg');
+      }
     }
 
-    const bounds = surname.getBoundingClientRect();
-    const overSurname = event.clientX >= bounds.left && event.clientX <= bounds.right &&
+    const bounds = accent.getBoundingClientRect();
+    const overAccent = event.clientX >= bounds.left && event.clientX <= bounds.right &&
       event.clientY >= bounds.top - 6 && event.clientY <= bounds.bottom + 6;
-    surname.style.setProperty('--surname-lift', overSurname ? '-4px' : '0px');
+    accent.style.setProperty('--accent-lift', overAccent ? '-4px' : '0px');
   }, { passive: true });
 
-  heroName.addEventListener('pointerleave', () => {
-    for (const letter of letters) {
-      letter.style.removeProperty('--letter-lift');
-      letter.style.removeProperty('--letter-tilt');
+  heading.addEventListener('pointerleave', () => {
+    for (const { letters } of words) {
+      for (const letter of letters) {
+        letter.style.removeProperty('--letter-lift');
+        letter.style.removeProperty('--letter-tilt');
+      }
     }
-    surname.style.removeProperty('--surname-lift');
+    accent.style.removeProperty('--accent-lift');
   });
 }
 
@@ -345,3 +350,117 @@ document.addEventListener('pointermove', event => {
   control.style.setProperty('--pointer-x', (event.clientX - bounds.left) + 'px');
   control.style.setProperty('--pointer-y', (event.clientY - bounds.top) + 'px');
 }, { passive: true });
+
+const ambientCanvas = document.querySelector('.ambient-fibers');
+const ambientContext = ambientCanvas?.getContext('2d');
+if (ambientContext) runAmbientEffects(ambientCanvas, ambientContext);
+
+function runAmbientEffects(canvas, context) {
+  const ribbons = [
+    { height: .18, phase: .2, tilt: -.34, color: '114, 234, 209' },
+    { height: .61, phase: 2.4, tilt: .28, color: '171, 150, 235' },
+    { height: .83, phase: 4.1, tilt: -.21, color: '104, 213, 192' }
+  ];
+  const smoke = document.createElement('canvas');
+  smoke.width = smoke.height = 72;
+  const ink = smoke.getContext('2d');
+  const glow = ink.createRadialGradient(30, 39, 0, 36, 36, 36);
+  glow.addColorStop(0, '#d1c2fbd9');
+  glow.addColorStop(.3, '#a28cdd72');
+  glow.addColorStop(.7, '#6bd9c129');
+  glow.addColorStop(1, '#6bd9c100');
+  ink.fillStyle = glow;
+  ink.fillRect(0, 0, 72, 72);
+
+  const trail = [];
+  let width = 0;
+  let height = 0;
+  let frame = 0;
+  let lastDraw = 0;
+  let phase = 0;
+
+  function draw(time) {
+    context.clearRect(0, 0, width, height);
+    const threads = width < 700 ? 19 : 32;
+    const steps = width < 700 ? 40 : 58;
+    const spread = Math.min(height * .21, 170);
+
+    for (const ribbon of ribbons) {
+      for (let thread = 0; thread < threads; thread += 1) {
+        const offset = thread / (threads - 1) - .5;
+        context.beginPath();
+        for (let step = 0; step <= steps; step += 1) {
+          const along = step / steps;
+          const wave = along * 8.9 + ribbon.phase + time * .54;
+          const twist = Math.cos(along * 7.8 - time * .43 + ribbon.phase);
+          const x = (along * 1.16 - .08) * width;
+          const y = (ribbon.height + (along - .5) * ribbon.tilt) * height +
+            Math.sin(wave) * spread * .45 + offset * spread * twist;
+          if (step === 0) context.moveTo(x, y);
+          else context.lineTo(x, y);
+        }
+
+        context.strokeStyle = 'rgba(' + ribbon.color + ', ' + (.095 + .065 * Math.cos(offset * 2.8)) + ')';
+        context.lineWidth = thread % 6 === 0 ? 1.15 : .74;
+        context.setLineDash(thread % 3 === 0 ? [1, 6] : []);
+        context.lineDashOffset = -time * 15 - thread * 2;
+        context.stroke();
+      }
+    }
+    context.setLineDash([]);
+
+    for (const wisp of trail) {
+      const age = (performance.now() - wisp.born) / 740;
+      if (age >= 1) continue;
+      const size = 37 + age * 26;
+      context.globalAlpha = (1 - age) ** 2 * .45;
+      context.drawImage(smoke, wisp.x - size / 2 + Math.sin(age * 5) * 9, wisp.y - size / 2 - age * 19, size, size);
+    }
+    context.globalAlpha = 1;
+    while (trail.length && performance.now() - trail[0].born > 740) trail.shift();
+  }
+
+  function tick(timestamp) {
+    if (timestamp - lastDraw >= 32) {
+      phase += Math.min(.064, (timestamp - lastDraw) / 1000);
+      draw(phase);
+      lastDraw = timestamp;
+    }
+    frame = requestAnimationFrame(tick);
+  }
+
+  function resize() {
+    const bounds = canvas.getBoundingClientRect();
+    width = bounds.width;
+    height = bounds.height;
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(1600000 / Math.max(1, width * height)));
+    canvas.width = Math.max(1, Math.round(width * pixelRatio));
+    canvas.height = Math.max(1, Math.round(height * pixelRatio));
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    draw(phase);
+  }
+
+  function sync() {
+    cancelAnimationFrame(frame);
+    trail.length = 0;
+    draw(phase);
+    if (!motionPaused() && !document.hidden) {
+      lastDraw = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+  }
+
+  document.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch' || !precisePointer.matches || motionPaused()) return;
+    const latest = trail[trail.length - 1];
+    if (latest && Math.hypot(latest.x - event.clientX, latest.y - event.clientY) < 8) return;
+    trail.push({ x: event.clientX, y: event.clientY, born: performance.now() });
+    if (trail.length > 20) trail.shift();
+  }, { passive: true });
+  window.addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', sync);
+  document.addEventListener('portfolio-motion-change', sync);
+  reducedMotion.addEventListener('change', sync);
+  resize();
+  sync();
+}

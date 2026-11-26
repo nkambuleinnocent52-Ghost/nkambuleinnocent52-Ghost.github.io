@@ -291,46 +291,29 @@ dialog figcaption { text-align: center; }
 /* Quiet effects behind the portfolio content. */
 body { isolation: isolate; }
 
-.ambient-network {
+.ambient-fibers {
   position: fixed;
   inset: 0;
   z-index: -1;
-  overflow: hidden;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  opacity: .26;
-  -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 37%, transparent 63%, #000 100%);
-  mask-image: linear-gradient(90deg, #000 0%, transparent 37%, transparent 63%, #000 100%);
+  opacity: .66;
+  -webkit-mask-image: linear-gradient(90deg, #000, #0008 32%, #0006 52%, #000 100%);
+  mask-image: linear-gradient(90deg, #000, #0008 32%, #0006 52%, #000 100%);
 }
 
-.ambient-network::before,
-.ambient-network::after {
-  content: '';
-  position: absolute;
-  inset: -5rem;
+@media (max-width: 45rem) {
+  .ambient-fibers { opacity: .54; }
 }
 
-.ambient-network::before {
-  background-image:
-    radial-gradient(circle at 1px 1px, #77edccaa 0 1.35px, transparent 2px),
-    linear-gradient(90deg, #85c9b231 1px, transparent 1px),
-    linear-gradient(0deg, #85c9b231 1px, transparent 1px);
-  background-size: 66px 66px;
-}
-
-.ambient-network::after {
-  background:
-    radial-gradient(circle at 17% 35%, #9cffe7 0 2px, #6ef0c94a 4px, transparent 12px),
-    radial-gradient(circle at 87% 65%, #c3a0ed 0 2px, #b78aff44 4px, transparent 12px),
-    radial-gradient(circle at 94% 24%, #9cffe7 0 2px, #6ef0c94a 4px, transparent 12px),
-    radial-gradient(circle at 12% 79%, #9cffe7 0 2px, #6ef0c94a 4px, transparent 12px);
-}
-
-.hero h1 .tech-word { color: var(--ink); }
-.tech-letter { display: inline-block; }
+.tech-word { display: inline-block; }
+.reactive-heading .tech-word { color: var(--ink); }
+.reactive-heading .tech-letter { display: inline-block; color: inherit; }
 .gradient-text { color: var(--teal); }
 
 @supports (background-clip: text) {
-  .hero h1 .gradient-text {
+  .reactive-heading .gradient-text {
     color: transparent;
     background: linear-gradient(110deg, #83efd8 16%, #d3fff3 38%, #beb2eb 58%, #83efd8 80%);
     background-size: 230% 100%;
@@ -339,16 +322,12 @@ body { isolation: isolate; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .has-js .ambient-network::before { animation: circuit-drift 23s linear infinite; }
-  .has-js .ambient-network::after { animation: node-drift 11s ease-in-out infinite alternate; }
   .has-js .gradient-text { animation: gradient-flow 10s ease-in-out infinite alternate; }
   .button, .menu-button, .site-nav a, .panel, .gallery-photo {
     transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease, transform .2s ease;
   }
 }
 
-@keyframes circuit-drift { to { transform: translate3d(66px, 66px, 0); } }
-@keyframes node-drift { to { transform: translate3d(20px, -28px, 0); } }
 @keyframes gradient-flow { to { background-position: 100% 50%; } }
 
 @media (hover: hover) and (pointer: fine) {
@@ -365,13 +344,11 @@ body { isolation: isolate; }
   .button:hover, .menu-button:hover { box-shadow: 0 0 .8rem #83efd823; }
   .cards > .panel:hover, .gallery-photo:hover { border-color: #5c9489; }
   @media (prefers-reduced-motion: no-preference) {
-    html:not(.motion-paused) .button:hover { transform: translateY(-2px); }
+    html:not(.motion-paused) .button:hover { transform: translateY(-1px) scale(1.025); }
   }
 }
 
 .motion-paused { scroll-behavior: auto; }
-.motion-paused .ambient-network::before,
-.motion-paused .ambient-network::after,
 .motion-paused .gradient-text,
 .motion-paused .electric-mark,
 .motion-paused .electric-mark::before,
@@ -437,7 +414,6 @@ body { isolation: isolate; }
 
 @media (max-width: 45rem) {
   .contact-layout { grid-template-columns: minmax(0, 1fr); }
-  .ambient-network { opacity: .18; }
 }
 
 @media (max-width: 36rem) {
@@ -445,8 +421,8 @@ body { isolation: isolate; }
 }
 
 @media (forced-colors: active) {
-  .hero h1 .gradient-text { color: CanvasText; background: none; }
-  .ambient-network { display: none; }
+  .reactive-heading .gradient-text { color: CanvasText; background: none; }
+  .ambient-fibers { display: none; }
 }
 
 /* Pointer feedback for the name and primary controls. */
@@ -458,7 +434,7 @@ body { isolation: isolate; }
 
   html:not(.motion-paused) .gradient-text {
     display: inline-block;
-    transform: translateY(var(--surname-lift, 0px));
+    transform: translateY(var(--accent-lift, 0px));
     transition: transform .25s ease-out;
   }
 
@@ -480,10 +456,15 @@ body { isolation: isolate; }
   }
 
   .button.primary::after {
-    background: radial-gradient(circle at var(--pointer-x, 50%) var(--pointer-y, 50%), #ffffff83, transparent 6rem);
+    background: radial-gradient(circle at var(--pointer-x, 50%) var(--pointer-y, 50%), #ffffff43, transparent 6rem);
   }
 
   html:not(.motion-paused) :is(.button, .cards > .panel):hover::after { opacity: 1; }
 }
 
 .button:active, .menu-button:active { border-color: var(--teal); }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html:not(.motion-paused) .cards > .panel:hover { transform: scale(1.012); }
+  html:not(.motion-paused) .site-nav a:hover { transform: scale(1.03); }
+}
